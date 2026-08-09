@@ -10,9 +10,10 @@ A personal collection of [Claude Skills](https://docs.claude.com/en/docs/agents-
 
 ## Installing a skill
 
-1. Download or clone this repo.
-2. Zip the skill's folder (e.g. `skills/communication-calibration/`) and rename the archive to `.skill`, or use the packaging script from Anthropic's `skill-creator`.
-3. Upload the `.skill` file in Claude → Settings → Capabilities → Skills.
+1. Download the skill's `SKILL.md`.
+2. Upload it in Claude → Settings → Capabilities → Skills.
+
+Skills with multiple files need to be zipped and renamed to `.skill` first — this one doesn't.
 
 ## License
 
