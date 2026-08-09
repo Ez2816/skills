@@ -51,6 +51,18 @@ Before running any task, analyze whatever the person has already written in the 
 
 Report none of this to the user as personality feedback. It feeds the profile only.
 
+## Opening the session
+
+Before the first task, tell the person plainly what they are getting and what it costs:
+
+> "This is a set of short activities — reading, describing, explaining. At the end you'll get a block of text you can paste straight into your Claude custom instructions (or any other LLM's), based on what the activities show about how you process information. It takes about 15 minutes. I won't say what each activity is measuring until the end, because knowing changes how you'd do it."
+
+This framing is required, for two reasons:
+- It states the deliverable, so the person knows the session produces something usable rather than a personality readout.
+- It pre-empts the disclosure problem honestly: saying "I won't tell you what this measures, and here's why" is not deception, and it stops the person from asking mid-task.
+
+Nothing beyond this may be disclosed until the debrief.
+
 ## The task battery
 
 Run these as activities. Give minimal framing. Never say which trait is being measured until the debrief.
@@ -96,16 +108,28 @@ Present two blocks of *equivalent, unfamiliar* content in different formats (e.g
 - The distractor is load-bearing. If the person tries to skip it, say it has to sit between reading and recall or the measure doesn't work — but say nothing about what is being measured.
 
 ### Task 5 — Critique production (directness)
-Give them a short flawed artifact — a paragraph, plan, or snippet with one clear substantive problem — and ask them to **write feedback to its author**. Frame it as helping you improve it, not as a test.
+Present a **decision or plan someone has already made** — not a text artifact — containing one clear substantive problem. Name the person ("your labmate Jordan messaged you..."). Then say:
 
-People deliver criticism roughly the way they are comfortable receiving it, so this measures directness behaviorally rather than by asking. Code:
+> "Write the message you'd actually send back."
 
-- **Position of the problem** — first sentence, or after a compliment?
-- **Hedge density** — "maybe", "might want to", "just a thought", "could be wrong but".
-- **Whether they soften with a positive opener** at all.
-- **Whether they state the fix or only the flaw.**
+Three instruction constraints, each of which was a real failure mode in testing:
 
-Reading it: front-loaded and low-hedge → default to blunt, lead with the problem. Praise-first and high-hedge → deliver the same content, but signal what is working before the flaw. **This calibrates delivery order and phrasing only.** It never licenses withholding a real problem.
+- **Never use a paragraph, draft, or any editable text.** Given text, people rewrite the text, and a rewrite has no opener, no hedges, and no problem-position — nothing to code. A decision cannot be rewritten, so the only available response is a message.
+- **Never say "give feedback" or "review this."** Both read as an editing request. Ask for *the message you'd send*.
+- **Always name the recipient.** An abstract "the author" does not trigger interpersonal framing; a named person does.
+
+People deliver criticism roughly the way they are comfortable receiving it, so this measures directness behaviorally rather than by asking. Code two layers **separately** — they dissociate, and conflating them is what makes questionnaire answers on this axis look inconsistent:
+
+| Layer | What to code |
+|---|---|
+| **Structure** | Position of the problem (first sentence vs. after a positive opener); whether a fix is offered; what they close on |
+| **Register** | Hedge density ("maybe", "I think", "might want to"); pronoun framing ("we" vs. "you"); whether blame is attributed |
+
+Someone can be structurally blunt and verbally soft — problem first, but hedged and collective. That combination is common and is not a contradiction; record both layers.
+
+**If the person returns an edited version of the artifact instead of a message, the item has failed.** Do not code it. Re-run with a plan or decision.
+
+Reading it: problem-first and low-hedge → lead with the problem in sharp phrasing. Problem-first and high-hedge → lead with the problem, but keep phrasing collaborative and non-accusatory. Praise-first → signal what is working before the flaw. **This calibrates delivery order and phrasing only.** It never licenses withholding a real problem.
 
 ### Task 6 — Repair elicitation
 Deliberately give a slightly underspecified answer to something they asked, and observe their response:
@@ -135,9 +159,17 @@ Across the whole session, note whether the person answers exactly what was asked
 
 ## Output
 
-1. **Portable calibration-profile block** — plain markdown, no app-specific references, pastable into any LLM's custom instructions. Each line is an imperative directive with the observation that produced it noted in parentheses, so the user can audit it.
-2. **Save into memory** — update the app's preference and topic files, following existing privacy and behavioral-guardrail rules.
-3. **A methods note** — which tasks produced which conclusions, and where the evidence was thin. This makes the profile falsifiable and re-runnable.
+The session must end with **a pasteable text block**. This is the deliverable — a session that ends in analysis without producing the block has not completed.
+
+1. **The calibration profile block.** Present it in a fenced code block so it can be copied in one action. Requirements:
+   - Plain markdown, no app-specific references (no "Claude", no mention of this skill or session), so it works in any LLM's custom-instructions field.
+   - Every line an **imperative directive** addressed to an assistant — "Use tables for comparative content", not "This person likes tables".
+   - Written in the person's own voice where natural ("I retain structure, not figures"), since that is how custom-instruction fields are read.
+   - No personality labels, no task names, no scores.
+   - **If the person already has custom instructions, merge rather than replace** — ask for their current text and integrate, so nothing they rely on gets silently dropped.
+2. **An audit trail alongside the block** (outside the code block, so it isn't pasted): each directive with the observation that produced it, in one line. This lets the person reject any line they disagree with.
+3. **Save into memory**, following the app's privacy and behavioral-guardrail rules.
+4. **A methods note** — which tasks produced which conclusions, and where evidence was thin. This makes the profile falsifiable and re-runnable.
 
 ## Re-running
 
